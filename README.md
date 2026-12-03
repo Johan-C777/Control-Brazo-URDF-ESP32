@@ -74,14 +74,26 @@ En el siguiente video se valida la comunicación en tiempo real y la sincronizac
 ## 5. Estructura del Proyecto
 
 ```text
-├── Firmware_ESP32/
-│   └── Firmware_ESP32.ino   # Código C++ para lectura ADC y transmisión UART
-├── Script_Python/
-│   ├── main.py              # Script principal (PyBullet + PySerial)
-│   └── brazo.urdf           # Modelo cinemático del robot proporcionado
-├── img/                     # Evidencias fotográficas
-│   ├── Montaje.jpg
+├── Control_robot.ino   # Firmware del ESP32: lectura ADC de los 3 potenciómetros y envío por UART
+├── main.py             # Script principal (PyBullet + PySerial)
+├── brazo.urdf          # Modelo cinemático del robot
+├── requirements.txt    # Dependencias de Python
+├── img/                # Evidencias fotográficas
+│   ├── Montaje.jpeg
 │   ├── Pinza_Cerrada.png
 │   └── Posiciones_2500.png
-└── README.md                # Este documento
+└── README.md
 ```
+
+## 6. Cómo ejecutarlo
+
+1. Carga `Control_robot.ino` en el ESP32 desde Arduino IDE (placa *ESP32 Dev Module*) y cierra el Monitor Serie.
+2. Instala las dependencias de Python:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Ajusta `PUERTO` en `main.py` al puerto COM del ESP32 (por defecto `COM3`, 115200 baudios).
+4. Ejecuta la simulación desde la carpeta del repositorio (así encuentra `brazo.urdf`):
+   ```bash
+   python main.py
+   ```
